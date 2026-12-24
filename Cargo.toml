@@ -1,0 +1,14 @@
+[package]
+name = "quilt-opt"
+version = "0.1.0"
+edition = "2021"
+authors = ["SuperInstance"]
+description = "Algebraic optimizer for the Quilt polyformalism — 5 algebraic laws over the 5 opcodes"
+license = "MIT"
+repository = "https://github.com/SuperInstance/quilt-opt-rust"
+documentation = "https://docs.rs/quilt-opt"
+readme = "README.md"
+keywords = ["quilt", "optimizer", "cell-graph", "algebra", "polyformalism"]
+categories = ["development-tools", "data-structures"]
+
+[dependencies]
