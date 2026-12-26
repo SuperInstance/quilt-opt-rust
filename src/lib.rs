@@ -240,8 +240,10 @@ pub fn link_transitivity(g: &mut Graph) -> usize {
                     let key = (src.clone(), next_tgt.clone(), composed.clone());
                     // Check this composed link doesn't already exist in the
                     // graph or in the pending additions.
-                    let already_in_graph = g.cells.get(src).map_or(false, |cell| {
-                        cell.links.iter().any(|(t, r)| t == next_tgt && r == &composed)
+                    let already_in_graph = g.cells.get(src).is_some_and(|cell| {
+                        cell.links
+                            .iter()
+                            .any(|(t, r)| t == next_tgt && r == &composed)
                     });
                     if !already_in_graph && !pending.contains(&key) {
                         pending.insert(key);
@@ -333,12 +335,7 @@ pub fn effect_fusion(g: &mut Graph) -> usize {
     for cell in g.cells.values_mut() {
         if cell.effects.len() >= 2 {
             let fwd_names: Vec<&str> = cell.effects.iter().map(|(f, _)| f.as_str()).collect();
-            let inv_names: Vec<&str> = cell
-                .effects
-                .iter()
-                .rev()
-                .map(|(_, i)| i.as_str())
-                .collect();
+            let inv_names: Vec<&str> = cell.effects.iter().rev().map(|(_, i)| i.as_str()).collect();
             let fused_fwd = format!("compose_{}", fwd_names.join("_"));
             let fused_inv = format!("compose_{}", inv_names.join("_"));
             cell.effects = vec![(fused_fwd, fused_inv)];
